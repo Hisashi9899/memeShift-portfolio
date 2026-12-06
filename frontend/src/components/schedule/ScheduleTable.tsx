@@ -73,7 +73,7 @@ export function ScheduleTable({
 
   if (patterns.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 text-center">
+      <div data-tour="memeshift-table" className="flex flex-col items-center justify-center py-16 text-center">
         <div className="w-12 h-12 rounded-xl bg-primary-50 flex items-center justify-center mb-4">
           <span className="text-xl text-primary-400/70">&#9744;</span>
         </div>
@@ -84,7 +84,7 @@ export function ScheduleTable({
   }
 
   return (
-    <div className="rounded-xl border border-surface-border shadow-card">
+    <div data-tour="memeshift-table" className="rounded-xl border border-surface-border shadow-card">
       <table key={tableKey} className="w-full table-fixed border-collapse text-[10px]">
         <thead>
           <tr>

@@ -23,9 +23,9 @@ export function ScheduleToolbar({
   onExportSchedule, onExportPdf, onPrint, onReset,
 }: Props) {
   return (
-    <div className="flex items-center justify-between print-hide">
+    <div data-tour="memeshift-toolbar" className="flex items-center justify-between print-hide">
       <div className="flex items-center gap-3">
-        <Button variant="primary" size="sm" onClick={onGenerate} disabled={generating}>
+        <Button data-tour="memeshift-generate" variant="primary" size="sm" onClick={onGenerate} disabled={generating}>
           {generating ? '作成中...' : '勤務自動作成'}
         </Button>
         <label className="flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer select-none hover:text-gray-700 transition-colors">

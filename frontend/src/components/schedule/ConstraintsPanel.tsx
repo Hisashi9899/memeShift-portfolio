@@ -47,7 +47,7 @@ export function ConstraintsPanel({
   };
 
   return (
-    <div data-testid="constraints-panel" className="bg-surface-card border border-surface-border rounded-xl shadow-card print-hide">
+    <div data-testid="constraints-panel" data-tour="memeshift-constraints" className="bg-surface-card border border-surface-border rounded-xl shadow-card print-hide">
       <button
         onClick={() => setOpen(v => !v)}
         className="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors rounded-xl"

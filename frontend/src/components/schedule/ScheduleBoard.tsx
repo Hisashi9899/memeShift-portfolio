@@ -14,6 +14,7 @@ import { BreakRoutesPanel } from '@/components/schedule/BreakRoutesPanel';
 import { ApproachSelector } from '@/components/schedule/ApproachSelector';
 
 import { ScheduleTable } from '@/components/schedule/ScheduleTable';
+import Tour, { type TourStep } from '@/components/ui/Tour';
 
 import type {
   AppliedChange,
@@ -24,6 +25,29 @@ import type {
   Staff,
   ShiftType,
 } from '@/types';
+
+const TOUR_STEPS: TourStep[] = [
+  {
+    target: '[data-tour="memeshift-generate"]',
+    title: "ワンクリックで自動作成",
+    body: "「勤務自動作成」を押すだけ。スタッフ・希望・制約から、最適な勤務表を自動で組みます。",
+  },
+  {
+    target: '[data-tour="memeshift-constraints"]',
+    title: "施設のルールを制約に",
+    body: "「夜勤→明け」「連続勤務の上限」など、現場のルールをそのまま制約として反映します。",
+  },
+  {
+    target: '[data-tour="memeshift-table"]',
+    title: "色分けで一目、その場で調整",
+    body: "自動生成された勤務表。色分けで見やすく、セルをクリックして手直し・交換もできます。",
+  },
+  {
+    target: '[data-tour="memeshift-toolbar"]',
+    title: "そのまま配布・印刷",
+    body: "印刷・Excel・PDF・リセットなどはここから。生成した勤務表を、現場で使える形で配布できます。",
+  },
+];
 
 export function ScheduleBoard({ month }: { month: string }) {
   const router = useRouter();
@@ -489,6 +513,7 @@ export function ScheduleBoard({ month }: { month: string }) {
         executing={autoFixing}
       />
 
+      <Tour id="memeshift" steps={TOUR_STEPS} accent="#4a80b8" />
     </div>
   );
 }
