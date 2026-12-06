@@ -264,20 +264,37 @@ export default function TourProvider() {
                 className="ms-tour-spot"
                 style={{ top: rect.top - 6, left: rect.left - 6, width: rect.width + 12, height: rect.height + 12 }}
               />
-              <svg
-                className={`ms-tour-arrow ${placement === "bottom" ? "up" : "down"}`}
-                style={{ top: arrowTop, left: arrowLeft, transform: placement === "bottom" ? "rotate(180deg)" : undefined }}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 4v13" />
-                <path d="m6 12 6 6 6-6" />
-              </svg>
+              {placement === "bottom" ? (
+                <svg
+                  className="ms-tour-arrow up"
+                  style={{ top: arrowTop, left: arrowLeft }}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 20V7" />
+                  <path d="m6 12 6-6 6 6" />
+                </svg>
+              ) : (
+                <svg
+                  className="ms-tour-arrow down"
+                  style={{ top: arrowTop, left: arrowLeft }}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 4v13" />
+                  <path d="m6 12 6 6 6-6" />
+                </svg>
+              )}
             </>
           ) : (
             <div className="fixed inset-0" style={{ background: "rgba(15,23,42,0.55)" }} />
