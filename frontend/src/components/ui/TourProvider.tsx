@@ -5,6 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const DONE_KEY = "tour:memeshift:v2:done";
+const ACTIVE_KEY = "tour:memeshift:v2:active";
+const STEP_KEY = "tour:memeshift:v2:step";
 
 type Step = { route: string; target: string; title: string; body: string };
 
@@ -93,6 +95,7 @@ export default function TourProvider() {
   const [active, setActive] = useState(false);
   const [index, setIndex] = useState(0);
   const [rect, setRect] = useState<Rect | null>(null);
+  const [hydrated, setHydrated] = useState(false);
 
   const path = normPath(pathname);
   const isApp = APP_ROUTES.includes(path);
@@ -105,41 +108,79 @@ export default function TourProvider() {
     return { top: r.top, left: r.left, width: r.width, height: r.height };
   }, []);
 
-  const start = useCallback(() => {
-    setActive(true);
-    setIndex(0);
+  // マウント時に状態を復元（ページ遷移で再マウントしても続きから再開）
+  useEffect(() => {
+    let done = false, act = false, step = 0;
+    try {
+      done = !!localStorage.getItem(DONE_KEY);
+      act = localStorage.getItem(ACTIVE_KEY) === "1";
+      step = parseInt(localStorage.getItem(STEP_KEY) || "0", 10) || 0;
+    } catch {}
+    if (!done && act) {
+      setIndex(Math.max(0, Math.min(STEPS.length - 1, step)));
+      setActive(true);
+    }
+    setHydrated(true);
   }, []);
+
+  const persist = useCallback((a: boolean, i: number) => {
+    try {
+      if (a) {
+        localStorage.setItem(ACTIVE_KEY, "1");
+        localStorage.setItem(STEP_KEY, String(i));
+      } else {
+        localStorage.removeItem(ACTIVE_KEY);
+        localStorage.removeItem(STEP_KEY);
+      }
+    } catch {}
+  }, []);
+
+  const start = useCallback(() => {
+    setIndex(0);
+    setActive(true);
+    persist(true, 0);
+  }, [persist]);
 
   const finish = useCallback(() => {
     setActive(false);
+    persist(false, 0);
     try {
       localStorage.setItem(DONE_KEY, "1");
     } catch {}
-  }, []);
+  }, [persist]);
 
   const next = useCallback(() => {
-    setIndex((i) => (i >= STEPS.length - 1 ? i : i + 1));
-    if (index >= STEPS.length - 1) finish();
-  }, [index, finish]);
+    if (index >= STEPS.length - 1) {
+      finish();
+      return;
+    }
+    const ni = index + 1;
+    setIndex(ni);
+    persist(true, ni);
+  }, [index, finish, persist]);
 
   const prev = useCallback(() => {
-    setIndex((i) => (i > 0 ? i - 1 : i));
-  }, []);
+    if (index <= 0) return;
+    const ni = index - 1;
+    setIndex(ni);
+    persist(true, ni);
+  }, [index, persist]);
 
-  // 初回のみ /dashboard で自動開始
+  // 初回のみ /dashboard で自動開始（復元中・完了済みは除外）
   const startedRef = useRef(false);
   useEffect(() => {
-    if (startedRef.current || active) return;
+    if (!hydrated || startedRef.current || active) return;
     if (path !== "/dashboard") return;
-    let done = false;
+    let done = false, act = false;
     try {
       done = !!localStorage.getItem(DONE_KEY);
+      act = localStorage.getItem(ACTIVE_KEY) === "1";
     } catch {}
-    if (done) return;
+    if (done || act) return;
     startedRef.current = true;
     const t = window.setTimeout(() => start(), 900);
     return () => window.clearTimeout(t);
-  }, [path, active, start]);
+  }, [hydrated, active, path, start]);
 
   // ステップのページへ移動し、対象を計測（見つかるまでリトライ）
   useEffect(() => {
@@ -160,7 +201,7 @@ export default function TourProvider() {
         window.setTimeout(() => {
           if (!cancelled) setRect(measure(step.target));
         }, 280);
-      } else if (tries < 16) {
+      } else if (tries < 18) {
         tries++;
         window.setTimeout(find, 150);
       } else {
@@ -222,7 +263,6 @@ export default function TourProvider() {
         : Math.max(12, rect.top - 46 - 210);
   }
 
-  // 矢印（対象を指す）
   const arrowTop = rect ? (placement === "bottom" ? rect.top + rect.height + 6 : rect.top - 34) : 0;
   const arrowLeft = rect ? rect.left + rect.width / 2 - 14 : 0;
 
