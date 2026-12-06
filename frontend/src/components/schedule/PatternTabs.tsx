@@ -18,7 +18,7 @@ export default function PatternTabs({
   onSelectPattern,
 }: PatternTabsProps) {
   return (
-    <div className="flex gap-2 mb-4">
+    <div data-tour="memeshift-patterns" className="flex gap-2 mb-4">
       {patterns.map((p, i) => (
         <button
           key={i}

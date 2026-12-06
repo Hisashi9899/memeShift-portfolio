@@ -34,9 +34,9 @@ export default function DashboardPage() {
         subtitle="勤務表自動作成アプリケーション"
         actions={
           <>
-            <Button variant="ghost" size="sm" onClick={() => router.push('/settings')}>設定</Button>
-            <Button variant="ghost" size="sm" onClick={() => router.push('/preferences')}>希望入力</Button>
-            <Button variant="ghost" size="sm" onClick={() => router.push('/statistics')}>統計</Button>
+            <Button data-tour="nav-settings" variant="ghost" size="sm" onClick={() => router.push('/settings')}>設定</Button>
+            <Button data-tour="nav-preferences" variant="ghost" size="sm" onClick={() => router.push('/preferences')}>希望入力</Button>
+            <Button data-tour="nav-statistics" variant="ghost" size="sm" onClick={() => router.push('/statistics')}>統計</Button>
             <Button variant="ghost" size="sm" onClick={logout}>ログアウト</Button>
           </>
         }

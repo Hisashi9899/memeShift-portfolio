@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { AuthProvider } from '@/lib/auth';
 import { ToastProvider } from '@/components/ui/Toast';
+import TourProvider from '@/components/ui/TourProvider';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
@@ -96,6 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AuthProvider>
           {children}
           <ToastProvider />
+          <TourProvider />
         </AuthProvider>
       </body>
     </html>

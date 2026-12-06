@@ -51,7 +51,7 @@ export default function SettingsPage() {
         backTo="/dashboard"
         backLabel="勤務表"
       />
-      <main className="max-w-3xl mx-auto px-6 py-8 space-y-6">
+      <main data-tour="settings-main" className="max-w-3xl mx-auto px-6 py-8 space-y-6">
         {/* Public holiday count */}
         <Card padding="md">
           <CardSection label="月の公休日数" description="今月の公休日（休日）の総数を設定します。この数をもとに自動作成が各職員の勤務日数を調整します。">
@@ -100,11 +100,13 @@ export default function SettingsPage() {
         </Card>
 
         {/* Compatibility rules */}
-        <Card padding="md">
-          <CardSection label="相性ルール" description="職員間の相性ルールを設定します。">
-            <CompatibilityRuleEditor key={staffVersion} />
-          </CardSection>
-        </Card>
+        <div data-tour="settings-rules">
+          <Card padding="md">
+            <CardSection label="相性ルール" description="職員間の相性ルールを設定します。">
+              <CompatibilityRuleEditor key={staffVersion} />
+            </CardSection>
+          </Card>
+        </div>
       </main>
     </div>
   );

@@ -27,7 +27,7 @@ export default function PreferencesPage() {
         backTo="/dashboard"
         backLabel="勤務表"
       />
-      <main className="max-w-3xl mx-auto px-6 py-8">
+      <main data-tour="preferences-main" className="max-w-3xl mx-auto px-6 py-8">
         <PreferenceEditor month={month} />
       </main>
     </div>

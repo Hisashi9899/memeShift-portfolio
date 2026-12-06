@@ -120,7 +120,7 @@ export default function StatisticsPage() {
           </>
         }
       />
-      <main className="max-w-7xl mx-auto px-6 py-6 space-y-6">
+      <main data-tour="statistics-main" className="max-w-7xl mx-auto px-6 py-6 space-y-6">
         <div className="flex items-center gap-3 flex-wrap">
           <Button variant="ghost" size="sm" onClick={() => setYear(y => y - 1)}>&larr;</Button>
           <h2 className="text-lg font-semibold text-gray-900">{year}年</h2>
